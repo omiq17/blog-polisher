@@ -1,5 +1,5 @@
 ---
-name: polish-medium
+name: polish-medium-blog
 description: >-
   Transform rough Bengali, Banglish, or English blog drafts into publish-ready
   Medium articles across Technology, AI, and Health & Life. Runs a multi-agent
@@ -8,7 +8,7 @@ description: >-
   auditing, draft-sync verification, and structured visual planning.
 ---
 
-# Polish Medium (`/polish-medium`)
+# Polish Medium Blog (`/polish-medium-blog`)
 
 Use this skill when the user wants to organize, translate, polish, fact-check, or prepare a blog draft for **Medium** (whether pasted inline or stored in a `.md` / `.txt` file).
 
@@ -47,10 +47,10 @@ Use this skill when the user wants to organize, translate, polish, fact-check, o
 
 ## Step 2: Resolve `plugin_root` & Run the Multi-Agent Workflow
 
-Resolve `<plugin_root>` from the installed location of this skill (`<plugin_root>/skills/polish-medium/SKILL.md`).
+Resolve `<plugin_root>` from the installed location of this skill (`<plugin_root>/skills/polish-medium-blog/SKILL.md`).
 
 Call `run_workflow` with:
-- `ScriptPath`: `<plugin_root>/skills/polish-medium/scripts/polish_workflow.py`
+- `ScriptPath`: `<plugin_root>/skills/polish-medium-blog/scripts/polish_workflow.py`
 - `Description`: `"Polish Medium blog draft through multi-agent QA and packaging pipeline"`
 - `Args`:
   ```json
@@ -78,7 +78,7 @@ Wait for the `run_workflow` tool notification when it finishes (do not poll).
      - Summary: `"Publish-ready Medium blog article: <title>"`
      - Content: `final_markdown`
    - **Artifact 2:** `<Artifact Directory Path>/<slug>-companion-report.md`
-     - Summary: `"Medium publishing companion report: titles, tags, SEO, visual plan, fact-check audit, and draft-sync matrix."`
+     - Summary: `"Medium publishing companion report: titles, tags, SEO, visual plan (Unsplash, Pexels, Mermaid, charts), fact-check audit, and draft-sync matrix."`
      - Content: `companion_report_markdown`
 
 3. **Respond concisely:**

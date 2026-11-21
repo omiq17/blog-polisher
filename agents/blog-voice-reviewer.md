@@ -52,5 +52,5 @@ Set `status` to `"NEEDS_REVISION"` if **any** `CRITICAL` or `MAJOR` issue exists
 ## Composition
 
 - **Invoke directly when:** Auditing a blog draft for human tone, AI clichés, Medium formatting, and draft-sync fidelity.
-- **Invoke via:** `/polish-medium` (`polish_workflow.py`, Phase 4B in parallel with `blog-fact-auditor`).
+- **Invoke via:** `/polish-medium-blog` (`polish_workflow.py`, Phase 4B in parallel with `blog-fact-auditor`).
 - **Do not invoke other personas** from this agent.

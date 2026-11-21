@@ -6,13 +6,14 @@ import unittest
 from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW_PATH = PLUGIN_ROOT / "skills" / "polish-medium" / "scripts" / "polish_workflow.py"
+WORKFLOW_PATH = (
+    PLUGIN_ROOT / "skills" / "polish-medium-blog" / "scripts" / "polish_workflow.py"
+)
 
 
 def _load_workflow_namespace() -> dict:
     """Parse polish_workflow.py (with top-level await stripped) into a dict."""
     source = WORKFLOW_PATH.read_text(encoding="utf-8")
-    # First validate full file syntax including top-level await.
     compile(source, str(WORKFLOW_PATH), "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
 
     tree = compile(
@@ -130,7 +131,7 @@ class TestWorkflowHelpers(unittest.TestCase):
         self.assertLessEqual(len(long_slug), 20)
         self.assertFalse(long_slug.endswith("-"))
 
-    def test_load_plugin_assets_and_format_companion_report(self):
+    def test_load_plugin_assets_and_format_companion_report_all_visual_types(self):
         assets = self.wf["load_plugin_assets"](PLUGIN_ROOT)
         self.assertEqual(len(assets["references"]), 3)
         self.assertEqual(len(assets["agents"]), 5)
@@ -147,7 +148,7 @@ class TestWorkflowHelpers(unittest.TestCase):
             analysis={"primary_topic": "Sleep & burnout", "core_thesis": "Rest fuels clarity."},
             fact_out={
                 "status": "PASS",
-                "searches_used": 2,
+                "searches_used": 4,
                 "health_disclaimer_needed": True,
                 "ai_disclosure_recommended": False,
                 "checked_claims": [
@@ -183,12 +184,38 @@ class TestWorkflowHelpers(unittest.TestCase):
                         "visual_type": "Stock Photo",
                         "medium_width": "column-width",
                         "unsplash_keywords": ["developer desk morning coffee sunlight"],
+                        "pexels_keywords": ["programmer desk daylight coffee"],
                         "alt_text": "Warm morning sunlight across a quiet wooden desk with coffee.",
-                        "caption_note": "Photo by [Photographer] on Unsplash",
-                        "aspect_ratio": "16:9",
-                        "image_prompt": "Editorial photo of warm morning sunlight on desk, 35mm, natural light",
-                        "infographic_spec": "",
-                    }
+                        "attribution_or_caption": "Photo by [Photographer] on Unsplash or Pexels",
+                        "mermaid_code": "",
+                        "chart_or_graph_spec": "",
+                    },
+                    {
+                        "id": "VISUAL #2",
+                        "placement": "After 'The Burnout Loop' section",
+                        "purpose": "Illustrate late-night fatigue feedback loop",
+                        "visual_type": "Mermaid Diagram",
+                        "medium_width": "full-bleed",
+                        "unsplash_keywords": [],
+                        "pexels_keywords": [],
+                        "alt_text": "Flowchart showing sleep debt increasing debugging errors.",
+                        "attribution_or_caption": "Export via mermaid.live for Medium.",
+                        "mermaid_code": 'flowchart LR\n    A["Late Coding"] --> B["Sleep Debt"]\n    B --> C["More Bugs"]',
+                        "chart_or_graph_spec": "",
+                    },
+                    {
+                        "id": "VISUAL #3",
+                        "placement": "In 'Recovery Metrics' section",
+                        "purpose": "Compare bug rate vs. sleep hours from draft notes",
+                        "visual_type": "Chart / Graph / Infographic",
+                        "medium_width": "full-bleed",
+                        "unsplash_keywords": [],
+                        "pexels_keywords": [],
+                        "alt_text": "Bar chart comparing weekly bugs introduced across sleep brackets.",
+                        "attribution_or_caption": "Author chart built from personal sprint notes.",
+                        "mermaid_code": "",
+                        "chart_or_graph_spec": "Horizontal bar chart (Datawrapper or matplotlib): X-axis = Avg Weekly Rollbacks ([DATA NEEDED]), Y-axis = Sleep Brackets (<6h, 6-7h, 7-8h).",
+                    },
                 ]
             },
             meta_out={
@@ -203,13 +230,19 @@ class TestWorkflowHelpers(unittest.TestCase):
                 "health_disclaimer_text": "Educational only, not medical advice.",
             },
             revision_loops_run=0,
-            total_searches_used=2,
+            total_searches_used=4,
             stat_placeholders=[],
         )
         self.assertIn("# Companion Report: Why Sleep Matters for Engineers", report)
         self.assertIn("VISUAL #1", report)
+        self.assertIn("Unsplash Search Queries", report)
+        self.assertIn("Pexels Search Queries", report)
+        self.assertIn("```mermaid", report)
+        self.assertIn("Horizontal bar chart", report)
         self.assertIn("https://www.cdc.gov/sleep", report)
         self.assertIn("INCLUDED", report)
+        self.assertNotIn("Nano Banana", report)
+        self.assertNotIn("/medium-images", report)
 
 
 class TestPluginMetadata(unittest.TestCase):
@@ -219,6 +252,16 @@ class TestPluginMetadata(unittest.TestCase):
         self.assertEqual(plugin_data["version"], "0.1.0")
         self.assertTrue(plugin_data["description"])
         self.assertEqual(len(plugin_data["suggestedPrompts"]), 3)
+        for prompt in plugin_data["suggestedPrompts"]:
+            self.assertIn("/polish-medium-blog", prompt)
+
+    def test_readme_has_no_unreleased_roadmap(self):
+        readme = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertNotIn("v0.2.0", readme)
+        self.assertNotIn("v0.3.0", readme)
+        self.assertNotIn("/medium-images", readme)
+        self.assertIn("/polish-medium-blog", readme)
+        self.assertIn("not affiliated", readme.lower())
 
     def test_agents_and_skill_frontmatter(self):
         expected_agents = [
@@ -235,10 +278,10 @@ class TestPluginMetadata(unittest.TestCase):
             self.assertEqual(fm.get("name"), name)
             self.assertTrue(fm.get("description"), f"Missing description in {name}.md")
 
-        skill_path = PLUGIN_ROOT / "skills" / "polish-medium" / "SKILL.md"
+        skill_path = PLUGIN_ROOT / "skills" / "polish-medium-blog" / "SKILL.md"
         self.assertTrue(skill_path.exists())
         skill_fm = _parse_frontmatter(skill_path.read_text(encoding="utf-8"))
-        self.assertEqual(skill_fm.get("name"), "polish-medium")
+        self.assertEqual(skill_fm.get("name"), "polish-medium-blog")
         self.assertTrue(skill_fm.get("description"))
 
 

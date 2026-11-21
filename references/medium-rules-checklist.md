@@ -14,8 +14,7 @@ Medium positions itself as a home for human storytelling and authentic lived ins
   - Stories incorporating substantial AI-assisted text or AI-generated imagery must disclose that assistance clearly (e.g., an editorial note at the top or bottom of the post).
   - Unlabeled AI-assisted stories risk being restricted to the author's personal network rather than distributed broadly across Medium.
 - **Mandatory Captions for AI-Generated Images:**
-  - Every AI-generated image included in a post **must** include a clear caption stating it was created with AI (e.g., *"Image created with AI (Google Gemini / Nano Banana)"* or *"AI-generated illustration"*).
-  - Even in v1 (where visuals are planned rather than generated), the Visual & Media Plan must explicitly attach this caption requirement to every `AI Image` recommendation.
+  - If the author manually includes any AI-generated image in the published post, Medium requires a clear caption stating it was created with AI (e.g., *"Image created with AI"* or *"AI-generated illustration"*).
 - **Zero Tolerance for AI Hallucinations & Fake Facts:**
   - Medium explicitly prohibits articles containing disprovable AI-hallucinated stories, invented statistics, fabricated quotes, non-existent studies, or distorted real-world events.
   - Any statistic, benchmark, or factual claim not explicitly sourced from the author's draft or verified in the bounded web audit must be removed or marked `[STAT NEEDED: ...]` for the author to verify.

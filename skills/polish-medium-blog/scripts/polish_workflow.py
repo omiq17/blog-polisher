@@ -87,12 +87,6 @@ def load_plugin_assets(plugin_root: Path) -> dict:
     return {"references": references, "agents": agents}
 
 
-def _yaml_quote(value: str) -> str:
-    """Format a scalar string safely inside YAML double quotes."""
-    escaped = value.replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
-    return f'"{escaped}"'
-
-
 def format_companion_report(
     *,
     title: str,
@@ -181,10 +175,11 @@ def format_companion_report(
         "",
         "---",
         "",
-        "## Visual & Media Plan (v2 `/medium-images` Ready)",
+        "## Visual & Media Plan",
         "",
-        "Each visual block below includes Unsplash search queries, Medium width guidance, "
-        "mandatory AI caption notes, and structured YAML prompts ready for Nano Banana / `image-generator`.",
+        "Real-source-first visual recommendations: Unsplash and Pexels stock photo queries, "
+        "renderable Mermaid diagrams (export via mermaid.live for Medium), and structured "
+        "Chart/Graph/Infographic specs.",
         "",
     ])
 
@@ -196,23 +191,46 @@ def format_companion_report(
             f"- **Placement:** {slot.get('placement', '')}",
             f"- **Purpose:** {slot.get('purpose', '')}",
             f"- **Medium Width:** `{slot.get('medium_width', 'column-width')}`",
-            f"- **Caption / Attribution Note:** {slot.get('caption_note', '')}",
-            "",
-            "```yaml",
-            f"id: {_yaml_quote(vid)}",
-            f"visual_type: {_yaml_quote(vtype)}",
-            f"medium_width: {_yaml_quote(slot.get('medium_width', 'column-width'))}",
-            f"aspect_ratio: {_yaml_quote(slot.get('aspect_ratio', '16:9'))}",
-            f"alt_text: {_yaml_quote(slot.get('alt_text', ''))}",
-            f"caption_note: {_yaml_quote(slot.get('caption_note', ''))}",
-            "unsplash_keywords:",
+            f"- **Alt Text:** {slot.get('alt_text', '')}",
+            f"- **Attribution / Caption:** {slot.get('attribution_or_caption', '')}",
         ])
-        for kw in slot.get("unsplash_keywords", []):
-            lines.append(f"  - {_yaml_quote(kw)}")
-        lines.append(f"image_prompt: {_yaml_quote(slot.get('image_prompt', ''))}")
-        if slot.get("infographic_spec"):
-            lines.append(f"infographic_spec: {_yaml_quote(slot['infographic_spec'])}")
-        lines.extend(["```", ""])
+
+        unsplash_kws = slot.get("unsplash_keywords", [])
+        pexels_kws = slot.get("pexels_keywords", [])
+        if unsplash_kws:
+            lines.append(
+                "- **Unsplash Search Queries:** "
+                + ", ".join(f"`{kw}`" for kw in unsplash_kws)
+            )
+        if pexels_kws:
+            lines.append(
+                "- **Pexels Search Queries:** "
+                + ", ".join(f"`{kw}`" for kw in pexels_kws)
+            )
+
+        mermaid_code = (slot.get("mermaid_code") or "").strip()
+        if mermaid_code:
+            if mermaid_code.startswith("```"):
+                m_lines = mermaid_code.splitlines()
+                if len(m_lines) >= 2 and m_lines[-1].strip() == "```":
+                    mermaid_code = "\n".join(m_lines[1:-1]).strip()
+            lines.extend([
+                "",
+                "#### Mermaid Diagram Code (Export via `mermaid.live` for Medium)",
+                "```mermaid",
+                mermaid_code,
+                "```",
+            ])
+
+        chart_spec = (slot.get("chart_or_graph_spec") or "").strip()
+        if chart_spec:
+            lines.extend([
+                "",
+                "#### Chart / Graph / Infographic Spec",
+                chart_spec,
+            ])
+
+        lines.append("")
 
     lines.extend([
         "---",
@@ -482,18 +500,22 @@ VISUAL_PLAN_SCHEMA = {
                     "purpose": {"type": "string"},
                     "visual_type": {
                         "type": "string",
-                        "enum": ["Stock Photo", "AI Image", "Infographic / Diagram"],
+                        "enum": [
+                            "Stock Photo",
+                            "Mermaid Diagram",
+                            "Chart / Graph / Infographic",
+                        ],
                     },
                     "medium_width": {
                         "type": "string",
                         "enum": ["column-width", "full-bleed"],
                     },
                     "unsplash_keywords": {"type": "array", "items": {"type": "string"}},
+                    "pexels_keywords": {"type": "array", "items": {"type": "string"}},
                     "alt_text": {"type": "string"},
-                    "caption_note": {"type": "string"},
-                    "aspect_ratio": {"type": "string"},
-                    "image_prompt": {"type": "string"},
-                    "infographic_spec": {"type": "string"},
+                    "attribution_or_caption": {"type": "string"},
+                    "mermaid_code": {"type": "string"},
+                    "chart_or_graph_spec": {"type": "string"},
                 },
                 "required": [
                     "id",
@@ -502,11 +524,11 @@ VISUAL_PLAN_SCHEMA = {
                     "visual_type",
                     "medium_width",
                     "unsplash_keywords",
+                    "pexels_keywords",
                     "alt_text",
-                    "caption_note",
-                    "aspect_ratio",
-                    "image_prompt",
-                    "infographic_spec",
+                    "attribution_or_caption",
+                    "mermaid_code",
+                    "chart_or_graph_spec",
                 ],
             },
         }
@@ -700,11 +722,24 @@ async def run_pipeline() -> None:
     # Phase 4 + Phase 5: Parallel QA Fan-Out & Bounded Revision Loop
     revision_loops_run = 0
     total_searches_used = 0
+    current_attempt = 0
     fact_out = {}
     voice_out = {}
 
     async def run_qa_task(task_name: str) -> dict:
         if task_name == "fact":
+            if current_attempt == 0:
+                search_budget_note = (
+                    "Pass 1 search budget: Hard cap of 10 search_web calls max "
+                    "(target 3-6 on typical posts). Batch independent search_web calls "
+                    "in parallel in a single turn to minimize repeated input tokens."
+                )
+            else:
+                search_budget_note = (
+                    f"Revision Pass {current_attempt + 1} search budget: Hard cap of "
+                    "2 to 3 search_web calls max. Check ONLY newly edited sentences or "
+                    "previously flagged claims; do not re-search already-verified facts."
+                )
             fact_prompt = (
                 f"{personas['blog-fact-auditor']}\n\n"
                 f"## Medium Rules & Compliance Checklist\n{refs['medium-rules-checklist']}\n\n"
@@ -713,7 +748,7 @@ async def run_pipeline() -> None:
                 f"- Translation performed: {translation_performed}\n"
                 f"- Numbers explicitly in raw draft: "
                 f"{json.dumps(analysis.get('existing_draft_numbers', []))}\n\n"
-                f"Remember: Hard cap of 3 to 5 search_web calls maximum.\n\n"
+                f"## Search Budget\n{search_budget_note}\n\n"
                 f"## Polished Draft to Audit\n{current_draft_md}"
             )
             return await agent(
@@ -743,6 +778,7 @@ async def run_pipeline() -> None:
         )
 
     for attempt in range(MAX_REVISION_LOOPS + 1):
+        current_attempt = attempt
         phase(f"Phase 4: Parallel QA Audit (Pass {attempt + 1})")
         fact_out, voice_out = await parallel(["fact", "voice"], run_qa_task)
         total_searches_used += int(fact_out.get("searches_used", 0))
@@ -793,8 +829,7 @@ async def run_pipeline() -> None:
         if task_name == "visuals":
             visual_prompt = (
                 f"{personas['blog-visual-planner']}\n\n"
-                f"## Medium Image & Layout Rules\n{refs['writing-standards']}\n\n"
-                f"## Medium AI Image Caption Policy\n{refs['medium-rules-checklist']}\n\n"
+                f"## Medium Writing & Visual Layout Rules\n{refs['writing-standards']}\n\n"
                 f"## Context\n- Niche: {niche}\n- Tone: {tone}\n\n"
                 f"## Final Locked Draft\n{current_draft_md}"
             )

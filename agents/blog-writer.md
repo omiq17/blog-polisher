@@ -55,5 +55,5 @@ When invoked for a targeted revision pass after QA review:
 ## Composition
 
 - **Invoke directly when:** Turning a rough draft into a structured, polished Medium post.
-- **Invoke via:** `/polish-medium` (`polish_workflow.py`, Phase 3 and Phase 5).
+- **Invoke via:** `/polish-medium-blog` (`polish_workflow.py`, Phase 3 and Phase 5).
 - **Do not invoke other personas** from this agent.

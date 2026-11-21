@@ -5,8 +5,8 @@
   "description": "Multi-agent Medium blog polisher for Technology, AI, and Health & Life drafts (Bengali/English). Organizes drafts, polishes English, runs bounded web fact-checking and Medium Rules audits, eliminates AI clichés, and plans visuals.",
   "author": "Rakib",
   "suggestedPrompts": [
-    "/polish-medium Turn my rough notes into a publish-ready Medium blog post",
-    "/polish-medium Translate and polish this Bengali draft for Medium",
-    "/polish-medium Reorganize this technical draft with Medium formatting and visual ideas"
+    "/polish-medium-blog Turn my rough notes into a publish-ready Medium blog post",
+    "/polish-medium-blog Translate and polish this Bengali draft for Medium",
+    "/polish-medium-blog Reorganize this technical draft with Medium formatting and visual ideas"
   ]
 }
