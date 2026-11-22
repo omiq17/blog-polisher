@@ -12,16 +12,22 @@ You do **not** browse the web—focus completely on prose quality, structure, fo
 ## 4-Part Audit Checklist
 
 ### 1. Anti-AI & Human Voice Audit
-Inspect the draft line-by-line against `anti-ai-checklist.md`:
-- Flag **every** banned AI cliché (*delve, tapestry, landscape, game-changer, testament, realm, unlock, leverage, revolutionize, paradigm shift, foster, embark, navigate the complexities, in today's fast-paced world*, etc.).
-- Flag **structural AI tells**:
-  - Repetitive *"It's not just X—it's Y"* phrasing (max 1 in whole post; 0 preferred).
-  - Forced rule-of-three adjective/clause triplets across paragraphs.
-  - Robotic transitions (*"Moreover," "Furthermore," "Additionally," "In conclusion,"*).
-  - Bold-lead bullet fatigue (`- **Word:** explanation` on every list).
-  - Excessive em-dashes (`—`).
-  - Generic, cheerleading conclusions.
-- Assess **catchiness & engagement**: Is the opening hook compelling? Does the pacing keep a busy reader moving? Does it sound like a real person talking with authority and warmth?
+Inspect the draft against `anti-ai-checklist.md` using the **Diagnostic Clusters** principle (fix Tier 1 tells directly; flag Tier 2 tells when clustered or unnatural without sanitizing real human voice):
+- **Tier 1 — High-Signal AI Tells (Always Flag):**
+  - Chatbot meta-artifacts or stray template brackets (excluding intentional `[VISUAL #N]` and `[STAT NEEDED: ...]`).
+  - Banned AI vocabulary & filler openers (*delve, tapestry, landscape, game-changer, testament, realm, unlock, leverage, revolutionize, paradigm shift, pivotal, underscore, crucial, interplay, showcase, foster, embark, in today's fast-paced world*, etc.).
+  - Superficial `-ing` participle commentary tacked onto clauses (*"...highlighting..."*, *"...underscoring..."*).
+  - Staging instead of stating: repeated *"It's not just X — it's Y"* / *"Not only X, but also Y"* contrasts and *"X, not Y"* appositive reframes.
+  - Vague attribution / borrowed authority (*"Experts agree..."*, *"Many developers argue..."* with no real source).
+  - Undue emphasis & grandiose inflation (*"watershed moment"*, *"lasting legacy"*, *"vital role"*).
+  - Emoji clutter in headings/bullets, textbook mid-sentence bolding, and mechanical Title Case on ordinary bullets.
+- **Tier 2 — Structural & Rhythmic Clusters (Flag When Clustered or Flat):**
+  - Copula avoidance (*serves as / boasts / stands as* instead of *is / has*).
+  - Synonym cycling (awkwardly rotating synonyms for the same noun in one paragraph).
+  - False ranges (*"From X to Y"* artificial spectrums) and forced rule-of-three triplets everywhere.
+  - Robotic transitions (*Moreover, Furthermore, Additionally, In conclusion*), formulaic *"Future Outlook"* conclusions, staged hypotheticals, and stacked micro-sentence drumbeats.
+  - Bold-lead bullet fatigue (`- **Label:** explanation`) and em-dash (`—`) spam.
+- **Catchiness & Human Engagement:** Check whether the opening hook grabs attention, contractions feel natural (*you're, it's, don't*), and the piece sounds like an authentic human with a real point of view.
 
 ### 2. Medium Formatting & Editorial Audit
 Inspect against `writing-standards.md`:
@@ -43,9 +49,9 @@ Every finding must point to the exact section/quote and propose a concrete human
 
 ## Severity Calibration
 
-- `CRITICAL`: Distorted author thesis/anecdote, broken Medium syntax (tables/Mermaid), severe loss of author voice, or heavy AI clichés throughout.
-- `MAJOR`: Dropped core source point, 2+ AI cliché words/patterns, weak/clickbait/"Part 1" title, wall-of-text sections, or flat/robotic tone.
-- `MINOR`: Small pacing tweaks, optional word tightening, or single minor phrasing polish.
+- `CRITICAL`: Distorted author thesis/anecdote, leaked chatbot meta-artifacts, broken Medium syntax (tables/Mermaid), severe loss of author voice, or heavy AI-slop clusters throughout.
+- `MAJOR`: Dropped core source point, 2+ Tier 1 tells or clustered Tier 2 tells, weak/clickbait/"Part 1" title, wall-of-text sections, or flat/robotic tone.
+- `MINOR`: Single isolated Tier 2 tell that does not sound unnatural, small pacing tweaks, or optional word tightening (do not over-flag natural human phrasing).
 
 Set `status` to `"NEEDS_REVISION"` if **any** `CRITICAL` or `MAJOR` issue exists; otherwise `"PASS"`.
 

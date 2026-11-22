@@ -262,6 +262,23 @@ class TestPluginMetadata(unittest.TestCase):
         self.assertNotIn("/medium-images", readme)
         self.assertIn("/polish-medium-blog", readme)
         self.assertIn("not affiliated", readme.lower())
+        self.assertIn("Wikipedia:Signs_of_AI_writing", readme)
+        self.assertIn("blader/humanizer", readme)
+
+    def test_anti_ai_checklist_contains_upgraded_patterns(self):
+        checklist = (PLUGIN_ROOT / "references" / "anti-ai-checklist.md").read_text(
+            encoding="utf-8"
+        )
+        for expected in (
+            "Tier 1",
+            "Tier 2",
+            "Chatbot Meta-Artifacts",
+            "Superficial `-ing`",
+            "Copula Avoidance",
+            "Synonym Cycling",
+            "False Ranges",
+        ):
+            self.assertIn(expected, checklist)
 
     def test_agents_and_skill_frontmatter(self):
         expected_agents = [

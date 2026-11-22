@@ -102,15 +102,17 @@ If any preference is missing, `/polish-medium-blog` asks once with quick multipl
 
 ---
 
-## Editorial & Policy References
+## References
 
-This plugin's editorial guidelines and policy checks are distilled from:
-1. Quincy Larson — [How to Write Medium Stories People Will Actually Read](https://www.freecodecamp.org/news/how-to-write-medium-stories-people-will-actually-read-92e58a27c8d8/)
-2. Quincy Larson — [A Style Guide for Writing on Medium](https://www.freecodecamp.org/news/a-style-guide-for-writing-on-medium-fcbad27492ea/)
-3. Quincy Larson — [freeCodeCamp's Medium Publication Standards](https://www.freecodecamp.org/news/this-weekend-we-launched-our-open-source-community-s-medium-publication-52954c08adea/)
-4. Medium — [Medium Rules & AI Content / Health Misinformation Policies](https://policy.medium.com/medium-rules-30e5502c4eb4)
+Editorial guidelines, policy checks, and writing principles in this plugin are inspired by:
+- Quincy Larson — [How to Write Medium Stories People Will Actually Read](https://www.freecodecamp.org/news/how-to-write-medium-stories-people-will-actually-read-92e58a27c8d8/)
+- Quincy Larson — [A Style Guide for Writing on Medium](https://www.freecodecamp.org/news/a-style-guide-for-writing-on-medium-fcbad27492ea/)
+- Quincy Larson — [freeCodeCamp's Medium Publication Standards](https://www.freecodecamp.org/news/this-weekend-we-launched-our-open-source-community-s-medium-publication-52954c08adea/)
+- Medium — [Medium Rules](https://policy.medium.com/medium-rules-30e5502c4eb4)
+- Wikipedia — [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+- Siqi Chen — [blader/humanizer](https://github.com/blader/humanizer)
 
-*Disclaimer: `medium-blog-polisher` is an independent open-source project and is not affiliated with, sponsored by, or endorsed by Medium or freeCodeCamp.*
+> *`medium-blog-polisher` is an independent open-source project and is not affiliated with or endorsed by Medium.*
 
 ---
 
