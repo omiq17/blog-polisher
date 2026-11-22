@@ -637,7 +637,7 @@ async def run_pipeline() -> None:
             schema={"type": "string"},
             role="Voice-Preserving Translator",
             type_name="self",
-            model="pro",
+            model="inherit",
         )
         translation_performed = True
         detected_language = "Bengali (translated to English)"
@@ -680,7 +680,7 @@ async def run_pipeline() -> None:
             schema={"type": "string"},
             role="Banglish-to-English Translator",
             type_name="self",
-            model="pro",
+            model="inherit",
         )
         translation_performed = True
         detected_language = "Banglish (translated to English)"
@@ -711,7 +711,7 @@ async def run_pipeline() -> None:
         schema=WRITER_SCHEMA,
         role="Medium Draft-to-Blog Writer",
         type_name="self",
-        model="pro",
+        model="inherit",
     )
 
     current_title = writer_out["title"]
@@ -815,7 +815,7 @@ async def run_pipeline() -> None:
             schema=WRITER_SCHEMA,
             role=f"Targeted Revision Pass {revision_loops_run}",
             type_name="self",
-            model="pro",
+            model="inherit",
         )
         current_title = rev_out["title"]
         current_subtitle = rev_out["subtitle"]

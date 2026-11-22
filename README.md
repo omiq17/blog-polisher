@@ -26,13 +26,13 @@ Built with tiered model routing, deterministic preflight checks, parallel QA aud
 ```mermaid
 flowchart TD
     In["Raw Draft (Bengali / Banglish / English) + Intake Config"] --> P0["Phase 0: Deterministic Prep (0 tokens)<br/>Unicode Bengali check + load local references/*.md"]
-    P0 -->|"Bengali script detected"| P1["Phase 1: Voice-Preserving Translator<br/>(Complex / pro)"]
+    P0 -->|"Bengali script detected"| P1["Phase 1: Voice-Preserving Translator<br/>(Selected model / inherit)"]
     P0 -->|"Latin script"| P2["Phase 2: Topic, Thesis & Source-Points Extractor<br/>(Basic / flash_lite) + Banglish check"]
     P1 --> P2
-    P2 -->|"If Banglish detected"| P1B["Translate Banglish to English (pro)"] --> P3
+    P2 -->|"If Banglish detected"| P1B["Translate Banglish to English (inherit)"] --> P3
     P2 -->|"English ready"| P3
 
-    P3["Phase 3: Draft-to-Blog Writer<br/>(Complex / pro — Thinking)<br/>English polish, Medium structure, [VISUAL #N], zero fake stats"]
+    P3["Phase 3: Draft-to-Blog Writer<br/>(Selected model / inherit)<br/>English polish, Medium structure, [VISUAL #N], zero fake stats"]
 
     P3 --> Fan1
 
@@ -42,7 +42,7 @@ flowchart TD
     end
 
     Fan1 --> Gate{"CRITICAL or MAJOR<br/>issues found?"}
-    Gate -->|"Yes (max 2 loops)"| Rev["Phase 5: Targeted Revision Pass<br/>(Complex / pro)"]
+    Gate -->|"Yes (max 2 loops)"| Rev["Phase 5: Targeted Revision Pass<br/>(Selected model / inherit)"]
     Rev --> Fan1
     Gate -->|"Pass (or loop cap reached)"| Fan2
 
@@ -60,13 +60,13 @@ flowchart TD
 
 ### From Local Clone (Development & Testing)
 ```bash
-agy plugin validate /Users/rakib/code/medium-blog-polisher --strict
-agy plugin install /Users/rakib/code/medium-blog-polisher
+agy plugin validate . --strict
+agy plugin install .
 ```
 
 ### From GitHub
 ```bash
-agy plugin install https://github.com/<your-username>/medium-blog-polisher
+agy plugin install https://github.com/omiq17/medium-blog-polisher
 ```
 
 Verify installation:
