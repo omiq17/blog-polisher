@@ -33,5 +33,5 @@ You are a bilingual literary and technical translator fluent in Bengali, "Bangli
 ## Composition
 
 - **Invoke directly when:** Translating a Bengali or Banglish draft before editorial polishing.
-- **Invoke via:** `/polish-medium-blog` (`polish_workflow.py`, Phase 1 / Banglish fallback).
+- **Invoke via:** `/polish-blog` (`polish_workflow.py`, Phase 1 / Banglish fallback).
 - **Do not invoke other personas** from this agent.

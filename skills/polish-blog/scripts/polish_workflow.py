@@ -1,4 +1,4 @@
-"""Self-contained multi-agent workflow for medium-blog-polisher.
+"""Self-contained multi-agent workflow for blog-polisher.
 
 Executed by Antigravity's `run_workflow` tool, which injects `args`, `log`,
 `phase`, `agent`, and `parallel` into the global namespace and supports
@@ -49,19 +49,20 @@ def slugify(title: str, max_length: int = 60) -> str:
     normalized = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
     if len(normalized) > max_length:
         normalized = normalized[:max_length].rstrip("-")
-    return normalized or "untitled-medium-post"
+    return normalized or "untitled-blog-post"
 
 
-def load_plugin_assets(plugin_root: Path) -> dict:
-    """Load local reference guides and agent persona instructions."""
+def load_plugin_assets(plugin_root: Path, platform: str = "medium") -> dict:
+    """Load universal references, platform-specific guides, and agent personas."""
     references_dir = plugin_root / "references"
+    platform_dir = references_dir / "platforms" / platform
     agents_dir = plugin_root / "agents"
 
-    ref_names = [
-        "writing-standards",
-        "medium-rules-checklist",
-        "anti-ai-checklist",
-    ]
+    ref_paths = {
+        "anti-ai-checklist": references_dir / "anti-ai-checklist.md",
+        "writing-standards": platform_dir / "writing-standards.md",
+        "rules-checklist": platform_dir / "rules-checklist.md",
+    }
     agent_names = [
         "blog-translator",
         "blog-writer",
@@ -71,8 +72,7 @@ def load_plugin_assets(plugin_root: Path) -> dict:
     ]
 
     references = {}
-    for name in ref_names:
-        path = references_dir / f"{name}.md"
+    for name, path in ref_paths.items():
         if not path.exists():
             raise FileNotFoundError(f"Missing reference guide: {path}")
         references[name] = path.read_text(encoding="utf-8")
@@ -91,6 +91,7 @@ def format_companion_report(
     *,
     title: str,
     subtitle: str,
+    platform: str = "medium",
     niche: str,
     audience: str,
     tone: str,
@@ -111,6 +112,7 @@ def format_companion_report(
         f"# Companion Report: {title}",
         "",
         "## Overview",
+        f"- **Platform Profile:** `{platform}`",
         f"- **Niche:** {niche}",
         f"- **Audience:** {audience}",
         f"- **Tone:** {tone}",
@@ -583,7 +585,7 @@ def _resolve_plugin_root() -> Path:
         return Path(args["plugin_root"]).expanduser().resolve()
     if "__file__" in globals():
         return Path(__file__).resolve().parents[3]
-    return Path.home() / ".gemini/config/plugins/medium-blog-polisher"
+    return Path.home() / ".gemini/config/plugins/blog-polisher"
 
 
 def _has_blocking_findings(fact_out: dict, voice_out: dict) -> bool:
@@ -600,6 +602,7 @@ async def run_pipeline() -> None:
     if not raw_draft:
         raise ValueError("args['draft_text'] must be non-empty.")
 
+    platform = (args.get("platform") or "medium").strip().lower()
     niche = args.get("niche") or "Technology & Software"
     audience = args.get("audience") or "Intermediate practitioners / devs"
     tone = args.get("tone") or "Conversational & storytelling"
@@ -607,14 +610,14 @@ async def run_pipeline() -> None:
     # Phase 0: Deterministic Prep (0 LLM tokens)
     phase("Phase 0: Deterministic Prep")
     plugin_root = _resolve_plugin_root()
-    assets = load_plugin_assets(plugin_root)
+    assets = load_plugin_assets(plugin_root, platform=platform)
     refs = assets["references"]
     personas = assets["agents"]
 
     clean_draft = strip_frontmatter(raw_draft)
     lang_info = detect_bengali_script(clean_draft)
     log(
-        f"Loaded plugin assets from {plugin_root}. "
+        f"Loaded plugin assets from {plugin_root} (platform={platform}). "
         f"Bengali script={lang_info['has_bengali_script']} "
         f"(chars={lang_info['bengali_char_count']}, ratio={lang_info['bengali_ratio']})."
     )
@@ -742,7 +745,7 @@ async def run_pipeline() -> None:
                 )
             fact_prompt = (
                 f"{personas['blog-fact-auditor']}\n\n"
-                f"## Medium Rules & Compliance Checklist\n{refs['medium-rules-checklist']}\n\n"
+                f"## Medium Rules & Compliance Checklist\n{refs['rules-checklist']}\n\n"
                 f"## Context\n"
                 f"- Niche: {niche}\n"
                 f"- Translation performed: {translation_performed}\n"
@@ -855,7 +858,7 @@ async def run_pipeline() -> None:
             f"{'Generate a clear non-medical-advice disclaimer.' if fact_out.get('health_disclaimer_needed') else 'Return empty string.'}\n\n"
             f"## Context\n- Niche: {niche}\n- Audience: {audience}\n- Tone: {tone}\n\n"
             f"## Writing Standards Summary\n{refs['writing-standards']}\n\n"
-            f"## Medium Rules\n{refs['medium-rules-checklist']}\n\n"
+            f"## Medium Rules\n{refs['rules-checklist']}\n\n"
             f"## Locked Draft\n{current_draft_md}"
         )
         return await agent(
@@ -870,10 +873,11 @@ async def run_pipeline() -> None:
 
     # Phase 7: Assemble outputs
     phase("Phase 7: Output Assembly")
-    slug = slugify(current_title or analysis.get("primary_topic", "medium-post"))
+    slug = slugify(current_title or analysis.get("primary_topic", "blog-post"))
     companion_report = format_companion_report(
         title=current_title,
         subtitle=current_subtitle,
+        platform=platform,
         niche=niche,
         audience=audience,
         tone=tone,

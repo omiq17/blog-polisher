@@ -1,16 +1,18 @@
 ---
-name: polish-medium-blog
+name: polish-blog
 description: >-
   Transform rough Bengali, Banglish, or English blog drafts into publish-ready
-  Medium articles across Technology, AI, and Health & Life. Runs a multi-agent
-  pipeline with language detection, voice-preserving translation, English polish,
-  Medium formatting, bounded web fact-checking, Medium Rules compliance, Anti-AI
-  auditing, draft-sync verification, and structured visual planning.
+  posts across Technology, AI, and Health & Life. Currently tuned for Medium
+  with a modular platform architecture — runs language detection, voice-preserving
+  translation, English polish, platform formatting, bounded web fact-checking,
+  policy compliance, Anti-AI auditing, draft-sync verification, and visual planning.
 ---
 
-# Polish Medium Blog (`/polish-medium-blog`)
+# Polish Blog (`/polish-blog`)
 
-Use this skill when the user wants to organize, translate, polish, fact-check, or prepare a blog draft for **Medium** (whether pasted inline or stored in a `.md` / `.txt` file).
+Use this skill when the user wants to organize, translate, polish, fact-check, or prepare a blog draft for publishing (whether pasted inline or stored in a `.md` / `.txt` file).
+
+> **Active Platform Profile:** This version defaults to **`medium`** (`references/platforms/medium/`) and is structured to support additional blogging platforms over time.
 
 ---
 
@@ -22,7 +24,8 @@ Use this skill when the user wants to organize, translate, polish, fact-check, o
    - If no draft was provided yet, ask the user to paste their draft or share the file path, then stop.
 
 2. **Check for existing preferences:**
-   Inspect the user's message and any YAML frontmatter at the top of the draft (`niche`, `audience`, `tone`).
+   Inspect the user's message and any YAML frontmatter at the top of the draft (`niche`, `audience`, `tone`, `platform`).
+   - `platform` defaults to `"medium"`.
 
 3. **Ask once if any preference is missing:**
    If one or more of `niche`, `audience`, or `tone` are missing, call `ask_question` **once** (asking only for the missing fields) with these options:
@@ -47,19 +50,20 @@ Use this skill when the user wants to organize, translate, polish, fact-check, o
 
 ## Step 2: Resolve `plugin_root` & Run the Multi-Agent Workflow
 
-Resolve `<plugin_root>` from the installed location of this skill (`<plugin_root>/skills/polish-medium-blog/SKILL.md`).
+Resolve `<plugin_root>` from the installed location of this skill (`<plugin_root>/skills/polish-blog/SKILL.md`).
 
 Call `run_workflow` with:
-- `ScriptPath`: `<plugin_root>/skills/polish-medium-blog/scripts/polish_workflow.py`
-- `Description`: `"Polish Medium blog draft through multi-agent QA and packaging pipeline"`
+- `ScriptPath`: `<plugin_root>/skills/polish-blog/scripts/polish_workflow.py`
+- `Description`: `"Polish blog draft through multi-agent QA and packaging pipeline"`
 - `Args`:
   ```json
   {
     "draft_text": "<full raw draft text>",
+    "platform": "medium",
     "niche": "<chosen niche>",
     "audience": "<chosen audience>",
     "tone": "<chosen tone>",
-    "plugin_root": "<absolute path to medium-blog-polisher root>",
+    "plugin_root": "<absolute path to blog-polisher root>",
     "source_filename": "<source file path or empty string>"
   }
   ```
@@ -75,10 +79,10 @@ Wait for the `run_workflow` tool notification when it finishes (do not poll).
 
 2. **Write two Artifacts** into `<Artifact Directory Path>` using `write_file` with `ArtifactMetadata` (`UserFacing: true`, `RequestFeedback: false`):
    - **Artifact 1:** `<Artifact Directory Path>/<slug>-final.md`
-     - Summary: `"Publish-ready Medium blog article: <title>"`
+     - Summary: `"Publish-ready blog article: <title>"`
      - Content: `final_markdown`
    - **Artifact 2:** `<Artifact Directory Path>/<slug>-companion-report.md`
-     - Summary: `"Medium publishing companion report: titles, tags, SEO, visual plan (Unsplash, Pexels, Mermaid, charts), fact-check audit, and draft-sync matrix."`
+     - Summary: `"Publishing companion report: titles, tags, SEO, visual plan (Unsplash, Pexels, Mermaid, charts), fact-check audit, and draft-sync matrix."`
      - Content: `companion_report_markdown`
 
 3. **Respond concisely:**

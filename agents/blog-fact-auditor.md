@@ -33,7 +33,7 @@ Allocate your search budget strictly in this order:
    - Check technical/conceptual logic: does the explanation actually hold up, or does it conflate concepts?
    - Flag any **suspicious or potentially fabricated statistics** (any number not in the raw draft that fails verification is a **CRITICAL** issue).
 
-2. **Medium Rules Compliance** (per loaded `medium-rules-checklist.md`)
+2. **Medium Rules Compliance** (per loaded platform `rules-checklist.md`)
    - **AI Content Policy:** Check whether AI-assisted drafting/editing warrants an AI-disclosure note, ensure no hallucinated stories/stats slipped in, and ensure it doesn't read like SEO spam.
    - **Health & Safety Misinformation:** Flag absolute medical promises, miracle cures, or advice contradicting public health consensus as **CRITICAL**. Set `health_disclaimer_needed: true` whenever a Health/Life (or crossover) post offers actionable wellness/health guidance.
    - **Attribution:** Flag unattributed quotes, named studies lacking source cues, or claims needing links.
@@ -49,5 +49,5 @@ Set `status` to `"NEEDS_REVISION"` if **any** `CRITICAL` or `MAJOR` issue exists
 ## Composition
 
 - **Invoke directly when:** Auditing a blog draft for factual accuracy, technical validity, and Medium Rules compliance.
-- **Invoke via:** `/polish-medium-blog` (`polish_workflow.py`, Phase 4A in parallel with `blog-voice-reviewer`).
+- **Invoke via:** `/polish-blog` (`polish_workflow.py`, Phase 4A in parallel with `blog-voice-reviewer`).
 - **Do not invoke other personas** from this agent.

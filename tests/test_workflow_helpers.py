@@ -1,4 +1,4 @@
-"""Unit tests for medium-blog-polisher workflow helpers and plugin metadata."""
+"""Unit tests for blog-polisher workflow helpers and plugin metadata."""
 
 import ast
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 
 PLUGIN_ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW_PATH = (
-    PLUGIN_ROOT / "skills" / "polish-medium-blog" / "scripts" / "polish_workflow.py"
+    PLUGIN_ROOT / "skills" / "polish-blog" / "scripts" / "polish_workflow.py"
 )
 
 
@@ -126,19 +126,23 @@ class TestWorkflowHelpers(unittest.TestCase):
             self.wf["slugify"]("Why Your RAG Pipeline Fails in Production!"),
             "why-your-rag-pipeline-fails-in-production",
         )
-        self.assertEqual(self.wf["slugify"]("   ---   "), "untitled-medium-post")
+        self.assertEqual(self.wf["slugify"]("   ---   "), "untitled-blog-post")
         long_slug = self.wf["slugify"]("a " * 50, max_length=20)
         self.assertLessEqual(len(long_slug), 20)
         self.assertFalse(long_slug.endswith("-"))
 
     def test_load_plugin_assets_and_format_companion_report_all_visual_types(self):
-        assets = self.wf["load_plugin_assets"](PLUGIN_ROOT)
+        assets = self.wf["load_plugin_assets"](PLUGIN_ROOT, platform="medium")
+        self.assertIn("anti-ai-checklist", assets["references"])
+        self.assertIn("writing-standards", assets["references"])
+        self.assertIn("rules-checklist", assets["references"])
         self.assertEqual(len(assets["references"]), 3)
         self.assertEqual(len(assets["agents"]), 5)
 
         report = self.wf["format_companion_report"](
             title="Why Sleep Matters for Engineers",
             subtitle="Practical recovery habits that stuck.",
+            platform="medium",
             niche="Tech + Life Crossover",
             audience="Intermediate practitioners / devs",
             tone="Conversational & storytelling",
@@ -234,6 +238,7 @@ class TestWorkflowHelpers(unittest.TestCase):
             stat_placeholders=[],
         )
         self.assertIn("# Companion Report: Why Sleep Matters for Engineers", report)
+        self.assertIn("**Platform Profile:** `medium`", report)
         self.assertIn("VISUAL #1", report)
         self.assertIn("Unsplash Search Queries", report)
         self.assertIn("Pexels Search Queries", report)
@@ -248,19 +253,22 @@ class TestWorkflowHelpers(unittest.TestCase):
 class TestPluginMetadata(unittest.TestCase):
     def test_plugin_json_valid(self):
         plugin_data = json.loads((PLUGIN_ROOT / "plugin.json").read_text(encoding="utf-8"))
-        self.assertEqual(plugin_data["name"], "medium-blog-polisher")
+        self.assertEqual(plugin_data["name"], "blog-polisher")
+        self.assertEqual(plugin_data["displayName"], "Blog Polisher")
         self.assertEqual(plugin_data["version"], "0.1.0")
         self.assertTrue(plugin_data["description"])
         self.assertEqual(len(plugin_data["suggestedPrompts"]), 3)
         for prompt in plugin_data["suggestedPrompts"]:
-            self.assertIn("/polish-medium-blog", prompt)
+            self.assertIn("/polish-blog", prompt)
 
     def test_readme_has_no_unreleased_roadmap(self):
         readme = (PLUGIN_ROOT / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("v0.2.0", readme)
         self.assertNotIn("v0.3.0", readme)
         self.assertNotIn("/medium-images", readme)
-        self.assertIn("/polish-medium-blog", readme)
+        self.assertIn("/polish-blog", readme)
+        self.assertIn("https://github.com/omiq17/blog-polisher", readme)
+        self.assertIn("Generalization Plan", readme)
         self.assertIn("not affiliated", readme.lower())
         self.assertIn("Wikipedia:Signs_of_AI_writing", readme)
         self.assertIn("blader/humanizer", readme)
@@ -295,10 +303,10 @@ class TestPluginMetadata(unittest.TestCase):
             self.assertEqual(fm.get("name"), name)
             self.assertTrue(fm.get("description"), f"Missing description in {name}.md")
 
-        skill_path = PLUGIN_ROOT / "skills" / "polish-medium-blog" / "SKILL.md"
+        skill_path = PLUGIN_ROOT / "skills" / "polish-blog" / "SKILL.md"
         self.assertTrue(skill_path.exists())
         skill_fm = _parse_frontmatter(skill_path.read_text(encoding="utf-8"))
-        self.assertEqual(skill_fm.get("name"), "polish-medium-blog")
+        self.assertEqual(skill_fm.get("name"), "polish-blog")
         self.assertTrue(skill_fm.get("description"))
 
 
