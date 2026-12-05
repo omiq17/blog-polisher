@@ -25,36 +25,24 @@ Built with tiered model routing, deterministic preflight checks, parallel QA aud
 
 ## Pipeline Architecture
 
-```mermaid
-flowchart TD
-    In["Raw Draft (Bengali / Banglish / English) + Intake Config"] --> P0["Phase 0: Deterministic Prep (0 tokens)<br/>Unicode Bengali check + load universal & platform references"]
-    P0 -->|"Bengali script detected"| P1["Phase 1: Voice-Preserving Translator<br/>(Selected model / inherit)"]
-    P0 -->|"Latin script"| P2["Phase 2: Topic, Thesis & Source-Points Extractor<br/>(Basic / flash_lite) + Banglish check"]
-    P1 --> P2
-    P2 -->|"If Banglish detected"| P1B["Translate Banglish to English (inherit)"] --> P3
-    P2 -->|"English ready"| P3
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/pipeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/pipeline-light.svg">
+  <img alt="blog-polisher multi-agent pipeline architecture" src="./assets/pipeline-light.svg">
+</picture>
 
-    P3["Phase 3: Draft-to-Blog Writer<br/>(Selected model / inherit)<br/>English polish, platform structure, [VISUAL #N], zero fake stats"]
-
-    P3 --> Fan1
-
-    subgraph Fan1 ["Phase 4: Parallel QA Fan-Out"]
-        A4["4A: Fact & Concept Auditor<br/>(Medium / flash + search_web)<br/>Cap: max 10 searches (3–6 typical, parallel) + Platform Rules"]
-        B4["4B: Voice, Anti-AI & Draft-Sync Reviewer<br/>(Medium / flash)<br/>Anti-AI checklist + Draft Coverage Matrix"]
-    end
-
-    Fan1 --> Gate{"CRITICAL or MAJOR<br/>issues found?"}
-    Gate -->|"Yes (max 2 loops)"| Rev["Phase 5: Targeted Revision Pass<br/>(Selected model / inherit)"]
-    Rev --> Fan1
-    Gate -->|"Pass (or loop cap reached)"| Fan2
-
-    subgraph Fan2 ["Phase 6: Parallel Publish Packaging"]
-        A6["6A: Visual & Media Planner<br/>(Medium / flash)<br/>Unsplash & Pexels queries, Mermaid diagrams, chart/graph specs"]
-        B6["6B: Metadata Packager<br/>(Basic / flash_lite)<br/>Titles, Subtitles, Tags, SEO desc, Read time"]
-    end
-
-    Fan2 --> Out["Phase 7: Save 2 Artifacts<br/>final.md + companion-report.md"]
-```
+| Phase | Role | Model Tier | What Happens |
+| :--- | :--- | :--- | :--- |
+| **0** | Deterministic Prep | `0 tokens` | Unicode Bengali check (`\u0980–\u09FF`) + load universal & platform guides |
+| **1** | Translator *(conditional)* | `inherit` | Translates Bengali or Banglish to natural English while preserving voice |
+| **2** | Topic & Source Extractor | `flash_lite` | Extracts thesis, topic, numbers in draft, and `source_points` list |
+| **3** | Draft-to-Blog Writer | `inherit` | Polishes English, organizes structure, adds `[VISUAL #N]` slots (zero fake stats) |
+| **4A** | Fact & Rules Auditor *(parallel)* | `flash` + search | Verifies claims (max 10 searches Pass 1; max 2–3 Pass 2+) & platform policy |
+| **4B** | Voice & Sync Reviewer *(parallel)* | `flash` | Runs Anti-AI rubric, formatting check, and draft-to-final coverage matrix |
+| **5** | Targeted Revision *(if needed)* | `inherit` | Fixes flagged `CRITICAL` / `MAJOR` issues (capped at 2 loops) |
+| **6A** | Visual & Media Planner *(parallel)* | `flash` | Outputs Unsplash/Pexels queries, Mermaid diagrams, and Chart/Graph specs |
+| **6B** | Metadata Packager *(parallel)* | `flash_lite` | Generates 5 titles, subtitles, tags, SEO title/description, and read time |
+| **7** | Output Assembly | `0 tokens` | Saves `<slug>-final.md` and `<slug>-companion-report.md` |
 
 ---
 
