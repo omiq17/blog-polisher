@@ -1,196 +1,180 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 448" width="1200" height="448" role="img" aria-label="Blog Polisher editorial pipeline architecture (dark theme)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 445" width="1200" height="445" role="img" aria-label="blog-polisher multi-agent pipeline architecture (dark theme)">
   <defs>
     <style>
-      .bg { fill: #161513; }
-      .masthead { font: 400 22px Georgia, "Iowan Old Style", "Times New Roman", serif; fill: #efe9de; }
-      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #aaa398; }
-      .rule { stroke: rgba(239, 233, 222, 0.10); stroke-width: 1; }
-      .swimlane { fill: #22201d; stroke: rgba(239, 233, 222, 0.10); stroke-width: 1; }
-      .swimlane-title { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #efe9de; }
-      .card { fill: #1c1a18; stroke: rgba(239, 233, 222, 0.10); stroke-width: 1; }
-      .card-cond { fill: #1c1a18; stroke: rgba(239, 233, 222, 0.20); stroke-width: 1; stroke-dasharray: 4 3; }
-      .card-rev { fill: #281d17; stroke: rgba(234, 123, 75, 0.34); stroke-width: 1; stroke-dasharray: 4 3; }
-      .gate { fill: #281d17; stroke: rgba(234, 123, 75, 0.38); stroke-width: 1; }
-      .card-title { font: 500 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #efe9de; }
-      .card-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #aaa398; }
-      .mono-meta { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #8a847a; }
-      .mono-accent { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #ea7b4b; }
-      .mono-sage { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #4cc38a; }
-      .legend-text { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #aaa398; }
-      .edge { fill: none; stroke: #8a847a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-      .edge-dashed { fill: none; stroke: #8a847a; stroke-width: 1.4; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
-      .edge-rev { fill: none; stroke: #ea7b4b; stroke-width: 1.6; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
-      .edge-pass { fill: none; stroke: #4cc38a; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-      .edge-label { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #aaa398; }
-      .edge-label-rev { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ea7b4b; }
-      .edge-label-pass { font: 500 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #4cc38a; }
+      .bg { fill: #0d1117; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #8b949e; }
+      .group-box { fill: #161b22; stroke: #30363d; stroke-width: 1.5; stroke-dasharray: 5 4; }
+      .group-title { font: 700 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #c9d1d9; }
+      .card-title { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .card-sub { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9ca3af; }
+      .pill-text { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .edge { fill: none; stroke: #8b949e; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-dashed { fill: none; stroke: #8b949e; stroke-width: 1.6; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-rev { fill: none; stroke: #f59e0b; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-pass { fill: none; stroke: #34d399; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-label { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #9ca3af; }
+      .edge-label-rev { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #fbbf24; }
+      .edge-label-pass { font: 600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #34d399; }
     </style>
-    <marker id="arrow-ink-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8a847a"/>
+    <marker id="arrow-slate-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#8b949e"/>
     </marker>
-    <marker id="arrow-terracotta-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ea7b4b"/>
+    <marker id="arrow-rev-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#f59e0b"/>
     </marker>
-    <marker id="arrow-sage-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4cc38a"/>
+    <marker id="arrow-pass-d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#34d399"/>
     </marker>
   </defs>
 
-  <rect class="bg" width="1200" height="448" rx="16"/>
+  <rect class="bg" width="1200" height="445" rx="14"/>
 
-  <!-- Editorial Masthead -->
-  <text class="masthead" x="24" y="42">Blog Polisher</text>
-  <text class="subtitle" x="24" y="64">Bengali, Banglish, or English drafts to verified Medium posts</text>
+  <!-- Header -->
+  <text class="title" x="24" y="38">blog-polisher Pipeline</text>
+  <text class="subtitle" x="24" y="57">Deterministic prep, conditional translation, tiered writing, parallel QA, and real-source visual planning</text>
 
-  <!-- Quiet Mono Legend (zero pills) -->
-  <g transform="translate(768, 42)">
-    <circle cx="0" cy="-3.5" r="3" fill="none" stroke="#8a847a" stroke-width="1.25"/>
-    <text class="legend-text" x="10" y="0">0 tokens</text>
+  <!-- Legend -->
+  <g transform="translate(724, 24)">
+    <rect x="0" y="0" width="76" height="24" rx="12" fill="#21262d" stroke="#484f58"/>
+    <text class="pill-text" x="38" y="15.5" text-anchor="middle" fill="#c9d1d9">0 tokens</text>
 
-    <circle cx="84" cy="-3.5" r="3" fill="#6b655c"/>
-    <text class="legend-text" x="94" y="0">flash_lite</text>
+    <rect x="84" y="0" width="84" height="24" rx="12" fill="#083344" stroke="#06b6d4"/>
+    <text class="pill-text" x="126" y="15.5" text-anchor="middle" fill="#67e8f9">flash_lite</text>
 
-    <circle cx="176" cy="-3.5" r="3" fill="#aaa398"/>
-    <text class="legend-text" x="186" y="0">flash</text>
+    <rect x="176" y="0" width="66" height="24" rx="12" fill="#172554" stroke="#3b82f6"/>
+    <text class="pill-text" x="209" y="15.5" text-anchor="middle" fill="#93c5fd">flash</text>
 
-    <circle cx="240" cy="-3.5" r="3" fill="#ea7b4b"/>
-    <text class="legend-text" x="250" y="0">inherit</text>
+    <rect x="250" y="0" width="78" height="24" rx="12" fill="#2e1065" stroke="#8b5cf6"/>
+    <text class="pill-text" x="289" y="15.5" text-anchor="middle" fill="#c4b5fd">inherit</text>
 
-    <circle cx="316" cy="-3.5" r="3" fill="#4cc38a"/>
-    <text class="legend-text" x="326" y="0">Pass / Output</text>
+    <rect x="336" y="0" width="116" height="24" rx="12" fill="#022c22" stroke="#10b981"/>
+    <text class="pill-text" x="394" y="15.5" text-anchor="middle" fill="#6ee7b7">Input / Output</text>
   </g>
 
-  <line class="rule" x1="24" y1="80" x2="1176" y2="80"/>
-
-  <!-- Column 1: Input & Phase 00 -->
+  <!-- Column 1: Input & Phase 0 -->
   <g>
-    <rect class="card" x="24" y="104" width="144" height="84" rx="12"/>
-    <text class="mono-meta" x="36" y="124">Input</text>
-    <text class="card-title" x="36" y="146">Raw draft</text>
-    <text class="card-sub" x="36" y="164">BN, Banglish, or EN</text>
-    <text class="card-sub" x="36" y="179">Intake preferences</text>
+    <rect x="24" y="96" width="142" height="84" rx="10" fill="#06281e" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="36" y="106" width="44" height="18" rx="9" fill="#064e3b"/>
+    <text class="pill-text" x="58" y="118.5" text-anchor="middle" fill="#6ee7b7">INPUT</text>
+    <text class="card-title" x="36" y="142">Raw Draft</text>
+    <text class="card-sub" x="36" y="158">BN / Banglish / EN</text>
+    <text class="card-sub" x="36" y="172">+ Intake config</text>
 
-    <rect class="card" x="24" y="216" width="144" height="84" rx="12"/>
-    <text class="mono-meta" x="36" y="236">00</text>
-    <text class="mono-meta" x="156" y="236" text-anchor="end">0 tokens</text>
-    <text class="card-title" x="36" y="258">Prep</text>
-    <text class="card-sub" x="36" y="276">Unicode BN check</text>
-    <text class="card-sub" x="36" y="291">Load local guides</text>
+    <rect x="24" y="212" width="142" height="88" rx="10" fill="#161b22" stroke="#484f58" stroke-width="1.5"/>
+    <rect x="36" y="222" width="64" height="18" rx="9" fill="#30363d"/>
+    <text class="pill-text" x="68" y="234.5" text-anchor="middle" fill="#c9d1d9">0 tokens</text>
+    <text class="card-title" x="36" y="258">0. Prep</text>
+    <text class="card-sub" x="36" y="274">Unicode BN check</text>
+    <text class="card-sub" x="36" y="288">Load local refs</text>
   </g>
 
-  <!-- Column 2: Phase 01 & Phase 02 -->
+  <!-- Column 2: Phase 1 & Phase 2 -->
   <g>
-    <rect class="card-cond" x="204" y="104" width="144" height="84" rx="12"/>
-    <text class="mono-meta" x="216" y="124">01</text>
-    <circle cx="282" cy="120.5" r="2.75" fill="#ea7b4b"/>
-    <text class="mono-accent" x="336" y="124" text-anchor="end">inherit</text>
-    <text class="card-title" x="216" y="146">Translate</text>
-    <text class="card-sub" x="216" y="164">If BN or Banglish</text>
-    <text class="card-sub" x="216" y="179">Preserve voice</text>
+    <rect x="200" y="96" width="148" height="84" rx="10" fill="#1f1238" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <rect x="212" y="106" width="58" height="18" rx="9" fill="#3b1d70"/>
+    <text class="pill-text" x="241" y="118.5" text-anchor="middle" fill="#d8b4fe">inherit</text>
+    <text class="card-title" x="212" y="142">1. Translate</text>
+    <text class="card-sub" x="212" y="158">If BN / Banglish</text>
+    <text class="card-sub" x="212" y="172">Preserve voice</text>
 
-    <rect class="card" x="204" y="216" width="144" height="84" rx="12"/>
-    <text class="mono-meta" x="216" y="236">02</text>
-    <text class="mono-meta" x="336" y="236" text-anchor="end">flash_lite</text>
-    <text class="card-title" x="216" y="258">Extract</text>
-    <text class="card-sub" x="216" y="276">Thesis and topic</text>
-    <text class="card-sub" x="216" y="291">Source points list</text>
+    <rect x="200" y="212" width="148" height="88" rx="10" fill="#082834" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="212" y="222" width="74" height="18" rx="9" fill="#164e63"/>
+    <text class="pill-text" x="249" y="234.5" text-anchor="middle" fill="#67e8f9">flash_lite</text>
+    <text class="card-title" x="212" y="258">2. Extract</text>
+    <text class="card-sub" x="212" y="274">Thesis &amp; topic</text>
+    <text class="card-sub" x="212" y="288">Source points</text>
   </g>
 
-  <!-- Column 3: Phase 03 Writer (Editorial Desk Highlight) -->
+  <!-- Column 3: Phase 3 Writer -->
   <g>
-    <rect class="card" x="384" y="156" width="148" height="116" rx="12"/>
-    <rect x="384" y="168" width="3" height="92" rx="1.5" fill="#ea7b4b"/>
-    <text class="mono-meta" x="398" y="176">03</text>
-    <circle cx="466" cy="172.5" r="2.75" fill="#ea7b4b"/>
-    <text class="mono-accent" x="520" y="176" text-anchor="end">inherit</text>
-    <text class="card-title" x="398" y="198">Write and polish</text>
-    <text class="card-sub" x="398" y="217">English prose polish</text>
-    <text class="card-sub" x="398" y="232">Platform structure</text>
-    <text class="card-sub" x="398" y="247">[VISUAL #N] slots</text>
-    <text class="card-sub" x="398" y="262">Zero invented stats</text>
+    <rect x="380" y="156" width="146" height="122" rx="10" fill="#1f1238" stroke="#8b5cf6" stroke-width="1.6"/>
+    <rect x="392" y="168" width="58" height="18" rx="9" fill="#3b1d70"/>
+    <text class="pill-text" x="421" y="180.5" text-anchor="middle" fill="#d8b4fe">inherit</text>
+    <text class="card-title" x="392" y="206">3. Write &amp; Polish</text>
+    <text class="card-sub" x="392" y="224">English prose polish</text>
+    <text class="card-sub" x="392" y="239">Platform structure</text>
+    <text class="card-sub" x="392" y="254">[VISUAL #N] anchors</text>
+    <text class="card-sub" x="392" y="269">Zero invented stats</text>
   </g>
 
-  <!-- Column 4: Phase 04 Parallel QA + Gate + Phase 05 Revision -->
+  <!-- Column 4: Phase 4 Parallel QA + Gate + Phase 5 Revision -->
   <g>
-    <rect class="swimlane" x="568" y="96" width="216" height="204" rx="16"/>
-    <text class="mono-meta" x="580" y="116">04</text>
-    <text class="swimlane-title" x="602" y="116">Parallel QA</text>
+    <rect class="group-box" x="562" y="88" width="218" height="206" rx="12"/>
+    <text class="group-title" x="576" y="107">4. Parallel QA Fan-Out</text>
 
-    <rect class="card" x="576" y="128" width="200" height="76" rx="8"/>
-    <text class="mono-meta" x="588" y="146">4A</text>
-    <text class="mono-meta" x="764" y="146" text-anchor="end">flash + search</text>
-    <text class="card-title" x="588" y="168">Fact and rules audit</text>
-    <text class="card-sub" x="588" y="187">Max 10 searches · Policy</text>
+    <rect x="576" y="118" width="190" height="76" rx="9" fill="#111d3a" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="588" y="126" width="100" height="17" rx="8.5" fill="#1e3a8a"/>
+    <text class="pill-text" x="638" y="138" text-anchor="middle" fill="#93c5fd">flash + search</text>
+    <text class="card-title" x="588" y="159">4A. Fact &amp; Rules</text>
+    <text class="card-sub" x="588" y="175">Max 10 searches · Policy</text>
 
-    <rect class="card" x="576" y="212" width="200" height="76" rx="8"/>
-    <text class="mono-meta" x="588" y="230">4B</text>
-    <text class="mono-meta" x="764" y="230" text-anchor="end">flash</text>
-    <text class="card-title" x="588" y="252">Voice and sync review</text>
-    <text class="card-sub" x="588" y="271">Anti-AI rubric · Coverage</text>
+    <rect x="576" y="205" width="190" height="76" rx="9" fill="#111d3a" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="588" y="213" width="54" height="17" rx="8.5" fill="#1e3a8a"/>
+    <text class="pill-text" x="615" y="225" text-anchor="middle" fill="#93c5fd">flash</text>
+    <text class="card-title" x="588" y="246">4B. Voice &amp; Sync</text>
+    <text class="card-sub" x="588" y="262">Anti-AI rubric · Coverage</text>
 
-    <!-- Gate -->
-    <rect class="gate" x="624" y="316" width="104" height="28" rx="6"/>
-    <text class="edge-label-rev" x="676" y="334" text-anchor="middle">Issues found?</text>
+    <!-- Gate Pill -->
+    <rect x="618" y="310" width="106" height="28" rx="14" fill="#2d1e07" stroke="#f59e0b" stroke-width="1.5"/>
+    <text class="edge-label-rev" x="671" y="328" text-anchor="middle">Issues found?</text>
 
-    <!-- Phase 05 Revision -->
-    <rect class="card-rev" x="576" y="364" width="200" height="64" rx="12"/>
-    <text class="mono-meta" x="588" y="382">05</text>
-    <circle cx="710" cy="378.5" r="2.75" fill="#ea7b4b"/>
-    <text class="mono-accent" x="764" y="382" text-anchor="end">inherit</text>
-    <text class="card-title" x="588" y="402">Targeted revision (2x)</text>
-    <text class="card-sub" x="588" y="418">Fix critical and major issues</text>
+    <!-- Phase 5 Revision -->
+    <rect x="574" y="360" width="194" height="72" rx="10" fill="#1f1238" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <rect x="586" y="369" width="58" height="17" rx="8.5" fill="#3b1d70"/>
+    <text class="pill-text" x="615" y="381" text-anchor="middle" fill="#d8b4fe">inherit</text>
+    <text class="card-title" x="586" y="403">5. Revise (max 2x)</text>
+    <text class="card-sub" x="586" y="420">Fix CRITICAL / MAJOR issues</text>
   </g>
 
-  <!-- Column 5: Phase 06 Parallel Packaging -->
+  <!-- Column 5: Phase 6 Parallel Packaging -->
   <g>
-    <rect class="swimlane" x="820" y="96" width="200" height="204" rx="16"/>
-    <text class="mono-meta" x="832" y="116">06</text>
-    <text class="swimlane-title" x="854" y="116">Parallel packaging</text>
+    <rect class="group-box" x="816" y="88" width="204" height="206" rx="12"/>
+    <text class="group-title" x="830" y="107">6. Parallel Packaging</text>
 
-    <rect class="card" x="828" y="128" width="184" height="76" rx="8"/>
-    <text class="mono-meta" x="840" y="146">6A</text>
-    <text class="mono-meta" x="1000" y="146" text-anchor="end">flash</text>
-    <text class="card-title" x="840" y="168">Visual plan</text>
-    <text class="card-sub" x="840" y="187">Unsplash · Pexels · Mermaid</text>
+    <rect x="830" y="118" width="176" height="76" rx="9" fill="#111d3a" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="842" y="126" width="54" height="17" rx="8.5" fill="#1e3a8a"/>
+    <text class="pill-text" x="869" y="138" text-anchor="middle" fill="#93c5fd">flash</text>
+    <text class="card-title" x="842" y="159">6A. Visual Plan</text>
+    <text class="card-sub" x="842" y="175">Unsplash · Pexels · Mermaid</text>
 
-    <rect class="card" x="828" y="212" width="184" height="76" rx="8"/>
-    <text class="mono-meta" x="840" y="230">6B</text>
-    <text class="mono-meta" x="1000" y="230" text-anchor="end">flash_lite</text>
-    <text class="card-title" x="840" y="252">Metadata and SEO</text>
-    <text class="card-sub" x="840" y="271">5 titles · Tags · Read time</text>
+    <rect x="830" y="205" width="176" height="76" rx="9" fill="#082834" stroke="#06b6d4" stroke-width="1.5"/>
+    <rect x="842" y="213" width="74" height="17" rx="8.5" fill="#164e63"/>
+    <text class="pill-text" x="879" y="225" text-anchor="middle" fill="#67e8f9">flash_lite</text>
+    <text class="card-title" x="842" y="246">6B. Metadata</text>
+    <text class="card-sub" x="842" y="262">Titles · Tags · SEO · Time</text>
   </g>
 
-  <!-- Column 6: Phase 07 Output -->
+  <!-- Column 6: Phase 7 Outputs -->
   <g>
-    <rect class="card" x="1052" y="144" width="124" height="108" rx="12"/>
-    <text class="mono-meta" x="1064" y="164">07</text>
-    <circle cx="1114" cy="160.5" r="2.75" fill="#4cc38a"/>
-    <text class="mono-sage" x="1164" y="164" text-anchor="end">Output</text>
-    <text class="card-title" x="1064" y="186">Artifacts</text>
-    <text class="card-sub" x="1064" y="206">final.md</text>
-    <text class="card-sub" x="1064" y="222">companion-</text>
-    <text class="card-sub" x="1064" y="236">report.md</text>
+    <rect x="1048" y="134" width="128" height="114" rx="10" fill="#06281e" stroke="#10b981" stroke-width="1.6"/>
+    <rect x="1060" y="145" width="56" height="18" rx="9" fill="#064e3b"/>
+    <text class="pill-text" x="1088" y="157.5" text-anchor="middle" fill="#6ee7b7">OUTPUT</text>
+    <text class="card-title" x="1060" y="182">7. Artifacts</text>
+    <text class="card-sub" x="1060" y="202">final.md</text>
+    <text class="card-sub" x="1060" y="218">companion-</text>
+    <text class="card-sub" x="1060" y="232">report.md</text>
   </g>
 
   <!-- Connectors -->
-  <path class="edge" d="M 96 188 L 96 214" marker-end="url(#arrow-ink-d)"/>
-  <path class="edge-dashed" d="M 168 240 L 186 240 L 186 144 L 202 144" marker-end="url(#arrow-ink-d)"/>
-  <text class="edge-label" x="186" y="134" text-anchor="middle">if BN</text>
-  <path class="edge" d="M 168 260 L 202 260" marker-end="url(#arrow-ink-d)"/>
-  <path class="edge-dashed" d="M 276 188 L 276 214" marker-end="url(#arrow-ink-d)"/>
-  <path class="edge" d="M 348 256 L 366 256 L 366 214 L 382 214" marker-end="url(#arrow-ink-d)"/>
-  <path class="edge" d="M 532 212 L 566 212" marker-end="url(#arrow-ink-d)"/>
+  <path class="edge" d="M 95 180 L 95 210" marker-end="url(#arrow-slate-d)"/>
+  <path class="edge-dashed" d="M 166 238 L 182 238 L 182 138 L 198 138" marker-end="url(#arrow-slate-d)"/>
+  <text class="edge-label" x="182" y="130" text-anchor="middle">if BN</text>
+  <path class="edge" d="M 166 258 L 198 258" marker-end="url(#arrow-slate-d)"/>
+  <path class="edge-dashed" d="M 274 180 L 274 210" marker-end="url(#arrow-slate-d)"/>
+  <path class="edge" d="M 348 254 L 364 254 L 364 217 L 378 217" marker-end="url(#arrow-slate-d)"/>
+  <path class="edge" d="M 526 210 L 560 210" marker-end="url(#arrow-slate-d)"/>
 
   <!-- QA to Gate -->
-  <path class="edge" d="M 676 300 L 676 314" marker-end="url(#arrow-ink-d)"/>
+  <path class="edge" d="M 671 294 L 671 308" marker-end="url(#arrow-slate-d)"/>
   <!-- Gate Yes -> Revise -->
-  <path class="edge-rev" d="M 676 344 L 676 362" marker-end="url(#arrow-terracotta-d)"/>
-  <text class="edge-label-rev" x="686" y="356">Yes</text>
+  <path class="edge-rev" d="M 671 338 L 671 360" marker-end="url(#arrow-rev-d)"/>
+  <text class="edge-label-rev" x="680" y="352">Yes</text>
   <!-- Revise -> QA loop -->
-  <path class="edge-rev" d="M 576 396 L 550 396 L 550 250 L 566 250" marker-end="url(#arrow-terracotta-d)"/>
+  <path class="edge-rev" d="M 574 395 L 543 395 L 543 246 L 560 246" marker-end="url(#arrow-rev-d)"/>
   <!-- Gate Pass -> Packaging -->
-  <path class="edge-pass" d="M 728 330 L 802 330 L 802 198 L 818 198" marker-end="url(#arrow-sage-d)"/>
-  <text class="edge-label-pass" x="746" y="322">Pass</text>
+  <path class="edge-pass" d="M 724 324 L 798 324 L 798 191 L 814 191" marker-end="url(#arrow-pass-d)"/>
+  <text class="edge-label-pass" x="742" y="317">Pass</text>
   <!-- Packaging -> Output -->
-  <path class="edge" d="M 1020 198 L 1050 198" marker-end="url(#arrow-ink-d)"/>
+  <path class="edge" d="M 1020 191 L 1046 191" marker-end="url(#arrow-slate-d)"/>
 </svg>
